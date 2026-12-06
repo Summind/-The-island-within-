@@ -1,0 +1,27 @@
+# 操作系统、编辑器与临时文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+*.log
+__pycache__/
+
+# 可重新生成的依赖和构建产物
+node_modules/
+dist/
+.cache/
+coverage/
+playwright-report/
+test-results/
+
+# 本机设置及凭据
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx

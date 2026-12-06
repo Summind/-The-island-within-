@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102633">
+  <meta name="description" content="《一个人的岛屿》是一款由惗山心理创作的叙事探索游戏。">
+  <title>一个人的岛屿 · 惗山心理</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/three.min.js" defer></script>
+  <script src="island-terrain.js" defer></script>
+  <script src="island-model.js" defer></script>
+  <script src="island-view.js" defer></script>
+  <script src="island.js" defer></script>
+</head>
+<body>
+  <main id="entrance" class="entrance">
+    <section class="cover" aria-labelledby="cover-title">
+      <h1 id="cover-title" class="sr-only">一个人的岛屿 · The Island Within</h1>
+      <figure class="cover-art">
+        <img src="assets/cover.webp" width="1280" height="719" fetchpriority="high"
+             alt="惗山心理出品。戴红帽的旅人伏在手写游戏标题上，灯塔、森林、石桥和港口坐落在海中央。">
+      </figure>
+      <div class="cover-controls">
+        <p class="cover-line">世界很大，而你也有一座属于自己的岛屿。</p>
+        <a class="start-link" href="#map">开始旅程</a>
+      </div>
+    </section>
+  </main>
+
+  <main id="map" hidden>
+    <section id="world" aria-label="立体岛屿地图">
+      <canvas id="ocean" tabindex="0" aria-label="岛屿全景，拖动或按方向键环视"></canvas>
+      <div id="pins" role="navigation" aria-label="六个地点"></div>
+      <header class="world-header">
+        <div class="atlas-title"><h1 tabindex="-1" id="map-title">岛屿地图</h1><p id="time-name">一个人的岛屿</p></div>
+        <div class="menu"><button id="music-switch" aria-pressed="false">开启音乐</button><a href="#">返回封面</a></div>
+      </header>
+      <footer class="world-tools">
+        <span id="instructions">拖动环视 · 点地标探访</span>
+        <div class="controls"><button id="zoom-out" aria-label="缩小">−</button><button id="home-view">回正</button><button id="zoom-in" aria-label="放大">＋</button></div>
+      </footer>
+    </section>
+    <section id="place" hidden aria-labelledby="area-title">
+      <article><img id="area-image" alt=""><div class="place-copy">
+        <p class="place-label">地点预览</p>
+        <h1 id="area-title" tabindex="-1"></h1><p id="area-description"></p>
+        <a class="start-link" href="#map">回到岛屿</a>
+      </div></article>
+    </section>
+  </main>
+  <audio id="score" src="assets/island-music.wav" preload="none" loop></audio>
+</body>
+</html>
