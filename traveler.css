@@ -1,0 +1,36 @@
+#traveler-dialog{
+ --lettering:"Yuanti SC","HanziPen SC","PingFang SC","Microsoft YaHei",sans-serif;
+ color:#284f50;font-family:var(--lettering);width:100%;height:100dvh;max-width:100%;max-height:100dvh;
+ border:0;padding:clamp(18px,4vh,44px) 16px;margin:auto;overflow:auto;overscroll-behavior:contain;
+ background:radial-gradient(ellipse at 50% 40%,#fffef6f5 5%,#fafbf2ec 47%,#e8f2eae8 79%),url('assets/travelers/harbor.webp') center 58%/cover;
+}
+#traveler-dialog[open]{display:grid;align-content:safe center;justify-items:center}
+#traveler-dialog::backdrop{background:#173e447d;backdrop-filter:blur(4px)}
+#traveler-dialog.editing{width:min(94%,620px);height:auto;max-height:94dvh;border-radius:26px;box-shadow:0 20px 90px #0b34433d}
+#traveler-form{width:min(100%,660px);text-align:center}
+#traveler-title,#traveler-welcome h2{font:650 clamp(1.75rem,4.5vw,3.1rem)/1.2 var(--lettering);letter-spacing:.12em;margin:0;color:#254c4d}
+#traveler-intro{margin:.65em 0 0;color:#526b65;font-size:clamp(.89rem,2.4vw,1.06rem)}
+.traveler-pair{display:flex;justify-content:center;gap:clamp(15px,5vw,65px);margin:clamp(14px,3vh,30px) 0 18px}
+.traveler-pair button{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:end;width:42%;max-width:205px;background:none;border:0;cursor:pointer;color:#365955;font:600 .93rem var(--lettering)}
+.traveler-pair button:before{content:"";position:absolute;inset:5% -5% 6%;border-radius:50%;z-index:-1;background:radial-gradient(ellipse,#d5e8d6c9 0%,transparent 69%);opacity:.3}
+.traveler-pair button[aria-pressed=true]:before{opacity:1;background:radial-gradient(ellipse,#c1e1cc 0%,#dae8d777 44%,transparent 73%)}
+.traveler-pair img{height:clamp(155px,40dvh,365px);width:100%;object-fit:contain;transition:transform .3s ease;filter:drop-shadow(0 5px 3px #75684816)}
+.traveler-pair button[aria-pressed=true] img{transform:translateY(-3px) scale(1.025)}
+.traveler-pair span{margin-top:.55rem;border-radius:24px;padding:5px 14px;background:#fdfdf5c9}
+.traveler-pair [aria-pressed=true] span{background:#d8e9da;color:#224e47}
+.traveler-pair [aria-pressed=true] span:before{content:"✓ ";color:#347763}
+#traveler-form label{display:block;font-weight:600;margin-bottom:9px}
+.name-line{margin:auto;display:flex;width:min(100%,330px);border-bottom:1.5px solid #98b6a8;align-items:center;background:#ffffff7a;border-radius:12px 12px 0 0}
+.name-line input{min-width:0;flex:1;border:0;background:none;padding:12px 10px;color:#294b49;font:1rem var(--lettering)}
+.name-line button,#traveler-cancel{border:none;background:none;color:#466966;min-height:44px;cursor:pointer}
+#name-error{display:block;color:#914634;font-size:.84rem}
+.profile-actions{display:flex;gap:14px;justify-content:center;margin-top:18px}
+#traveler-submit{min-height:44px;border:0;color:#fffcef;background:#30635e;padding:9px 26px;border-radius:30px;font:600 1rem var(--lettering);cursor:pointer}
+#traveler-submit:disabled{background:#d4dfd4;color:#52645c;cursor:default}
+#traveler-welcome{text-align:center;animation:arrive .55s ease-out}#welcome-avatar{width:118px;margin:0 auto 18px}
+#traveler-welcome h2{font-size:clamp(1.4rem,3.5vw,2.4rem);overflow-wrap:anywhere}
+@media(max-width:720px){.traveler-pair img{height:clamp(155px,34dvh,290px)}}
+@media(max-height:500px){.traveler-pair img{height:140px}.traveler-pair{margin:10px 0}#traveler-dialog{align-content:start}}
+
+#traveler-sound{background:transparent;border:0;color:#466966;min-height:44px;padding:0 .6rem;cursor:pointer}
+#traveler-dialog.editing #traveler-sound{display:none}

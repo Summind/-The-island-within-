@@ -1,0 +1,42 @@
+.journey-links{display:flex;align-items:center;gap:1rem;flex:none}
+#replay{font:1rem var(--serif);text-underline-offset:.28em;text-decoration:underline}
+#prologue{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;color:#f7f7ec;font-family:var(--serif);isolation:isolate}
+#world.sailing #pins,#world.sailing .world-header,#world.sailing .world-tools{display:none}
+#world.sailing #ocean{cursor:default}
+#prologue button{cursor:pointer;pointer-events:auto;min-height:44px;color:inherit}
+.voyage-tools{position:absolute;z-index:4;inset:max(16px,env(safe-area-inset-top)) clamp(14px,4vw,64px) auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.voyage-name{color:#203f4d;text-shadow:0 1px 7px #f9f4e7ab}
+.voyage-name span{font:600 .7rem var(--sans);letter-spacing:.26em}
+.voyage-name h2{font-size:clamp(1.05rem,2.6vw,1.8rem);font-weight:550;letter-spacing:.09em;margin:.3em 0}
+.voyage-tools nav{pointer-events:auto;display:flex;gap:2px;border-radius:30px;padding:0 5px;background:#faf8efd9;color:#304c55;box-shadow:0 2px 12px #153c4914}
+.voyage-tools button{background:none;border:none;font:.85rem var(--sans);padding:.35rem .65rem}
+.voyage-caption{position:absolute;inset:auto 0 0;text-align:center;padding:3.7rem 1.2rem max(1.4rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,#163a4890 48%,#173943d6)}
+#voyage-lines{white-space:pre-line;font-size:clamp(.95rem,1.85vw,1.26rem);line-height:1.78;letter-spacing:.045em;margin:0;text-shadow:0 1px 5px #143946}
+.voyage-actions{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:.65rem}
+.voyage-actions:empty,.voyage-caption:has(#voyage-lines:empty):has(#voyage-next[hidden]){display:none}
+.voyage-actions button,.letter-sheet button{background:#fcfbf1ed;border:1px solid #faf9e7;color:#285050!important;border-radius:24px;padding:.5rem 1.55rem;letter-spacing:.09em;font-family:var(--serif)}
+#put-back{background:#1a3c48b8;color:#fff!important;border-color:#c9d4d1}
+#object-pins button{position:absolute;left:0;top:0;transform:translate(-50%,0);white-space:nowrap;padding:0 .58rem;border:0;border-radius:28px;background:none;color:white;text-shadow:0 1px 3px #173c4b,0 0 6px #173c4b;font:600 .88rem var(--serif)}
+#object-pins button::before{content:"";display:block;margin:0 auto 3px;width:7px;height:7px;border:1px solid #fff;border-radius:50%;box-shadow:0 0 0 3px #21505b78;background:#faf4df}
+#object-pins button:hover,#object-pins button:focus-visible{background:#194451ae}
+#voyage-letter{position:absolute;z-index:2;pointer-events:auto;inset:max(82px,13svh) 12px max(12px,4svh);width:min(89%,34rem);margin:auto;overflow:auto;overscroll-behavior:contain;background:#fafaf3;color:#293f41;box-shadow:0 6px 35px #12364240,3px 3px 0 #d8ded6;scrollbar-width:thin;animation:letter-in .7s ease-out both}
+.letter-sheet{border-top:3px double #90aaa7;margin:clamp(16px,3.5vw,40px);padding:.65rem 0 .4rem;font:clamp(.98rem,1.6vw,1.12rem)/1.85 var(--serif)}
+.letter-sheet p{margin:.65em 0}.signature{text-align:right}.letter-sheet button{display:block;margin:1rem auto 0;border-color:#afc3bb}
+#voyage-title{position:absolute;left:0;right:0;top:15%;text-align:center;color:#214851;text-shadow:0 1px 12px #fffde8,0 0 5px white}
+#voyage-title h2{font-size:clamp(2rem,5vw,4.5rem);font-weight:550;letter-spacing:.18em;margin:0}
+#voyage-title p{font:italic clamp(.95rem,2vw,1.55rem) Georgia,serif;letter-spacing:.14em;margin:.4em}
+#voyage-title small{font-size:clamp(.76rem,1.45vw,1rem);letter-spacing:.07em}
+@keyframes letter-in{from{opacity:0;transform:translateY(12px) scale(.97)}}
+#prologue[data-stage="sight"] #voyage-letter.closing{animation:letter-out .55s ease-in both;pointer-events:none}
+@keyframes letter-out{to{opacity:0;transform:translateY(15px) scale(.96)}}
+#world.map-reveal .marker span,#world.map-reveal .world-header,#world.map-reveal .world-tools{animation:arrive .65s both}
+#world.map-reveal .marker:nth-of-type(even) span{animation-delay:.18s}
+#world.flat.sailing{background:#81acba}#world.flat.sailing #object-pins{position:absolute;inset:40% 0 auto;display:flex;justify-content:center;gap:8px}#world.flat.sailing #object-pins button{position:static;transform:none}
+@media(max-width:600px){.voyage-tools{flex-wrap:wrap}.voyage-tools nav{margin-left:auto}.voyage-tools button{font-size:.75rem;padding:.28rem .45rem}.voyage-name span{font-size:.6rem}.voyage-name h2{margin:.18em 0}.journey-links .start-link{width:auto}.voyage-caption{padding-inline:14px}}
+@media(max-height:480px){.voyage-caption{padding:1.3rem .8rem .4rem}#voyage-lines{font-size:.85rem;line-height:1.5}.voyage-actions{margin-top:.15rem}#voyage-letter{inset:58px 8px 8px}.voyage-name span{display:none}}
+#prologue::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#102633;animation:sea-wake 1.3s both}
+@keyframes sea-wake{from{opacity:.93}to{opacity:0}}
+#world.map-reveal::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#cfdfd8;animation:map-light .75s both}
+@keyframes map-light{from{opacity:.78}to{opacity:0}}
+#prologue[data-stage=reveal]::after{content:"";position:absolute;inset:0;pointer-events:none;background:#cfdfd8;opacity:var(--handoff,0)}
+@media(prefers-reduced-motion:reduce){#prologue::before,#world.map-reveal::after{display:none}}

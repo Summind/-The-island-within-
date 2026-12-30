@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102633">
+  <meta name="description" content="《一个人的岛屿》是一款由惗山心理创作的叙事探索游戏。">
+  <title>一个人的岛屿 · 惗山心理</title>
+  <link rel="stylesheet" href="style.css?v=hover-3">
+  <script src="vendor/three.min.js" defer></script>
+  <script src="weather-state.js" defer></script>
+  <script src="weather-audio.js" defer></script>
+  <script src="scene-music.js" defer></script>
+  <script src="island-weather.js" defer></script>
+  <script src="island-materials.js" defer></script>
+  <script src="island-terrain.js" defer></script>
+  <script src="island-tide.js" defer></script>
+  <script src="harbor-cottage.js" defer></script>
+  <script src="island-landmarks.js" defer></script>
+  <script src="island-model.js" defer></script>
+  <link rel="stylesheet" href="prologue.css">
+  <script src="prologue-model.js" defer></script>
+  <script src="prologue.js" defer></script>
+  <script src="island-view.js?v=hover-3" defer></script>
+  <link rel="stylesheet" href="traveler.css">
+  <script src="traveler.js" defer></script>
+  <link rel="stylesheet" href="map-ui.css?v=hover-3">
+  <script src="landmark-preview.js?v=hover-3" defer></script>
+  <script src="island.js?v=hover-3" defer></script>
+  <script src="map-ui.js" defer></script>
+</head>
+<body>
+  <main id="entrance" class="entrance">
+    <section class="cover" aria-labelledby="cover-title">
+      <h1 id="cover-title" class="sr-only">一个人的岛屿 · The Island Within</h1>
+      <figure class="cover-art">
+        <img src="assets/cover.webp" width="1280" height="719" fetchpriority="high"
+             alt="惗山心理出品。戴红帽的旅人伏在手写游戏标题上，灯塔、森林、石桥和港口坐落在海中央。">
+      </figure>
+      <div class="cover-controls">
+        <p class="cover-line">世界很大，而你也有一座属于自己的岛屿。</p>
+        <div class="journey-links"><a class="start-link" id="begin" href="#prologue">开始旅程</a><a id="replay" href="#prologue" hidden>重温序章</a></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="map" hidden>
+    <section id="world" aria-label="立体岛屿地图">
+      <canvas id="ocean" tabindex="0" aria-label="岛屿全景，拖动或按方向键环视"></canvas>
+      <section id="prologue" hidden aria-label="一封来自海上的信">
+        <header class="voyage-tools"><div class="voyage-name"><span>海上序章</span><h2 tabindex="-1">一封来自海上的信</h2></div>
+          <nav aria-label="序章设置"><button id="voyage-sound" data-sound-toggle="声音">关闭声音</button><button id="voyage-motion">减少动效</button><button id="voyage-skip">跳过序章</button></nav>
+        </header>
+        <div id="object-pins" hidden aria-label="船上的物品">
+          <button data-item="map">空白地图</button><button data-item="pencil">铅笔</button><button data-item="envelope">无名信封</button>
+        </div>
+        <div class="voyage-caption"><p id="voyage-lines" aria-live="polite"></p><div class="voyage-actions"><button id="put-back" hidden>放回船上</button><button id="voyage-next" hidden></button></div></div>
+        <article id="voyage-letter" tabindex="-1" aria-label="给旅人的信" hidden>
+          <div class="letter-sheet">
+            <p>亲爱的旅人：</p>
+            <p>在过去的日子里，你去过很多地方，认识了很多人，也成为过很多种模样的自己。</p>
+            <p>或许，你已经很久没有进行一场没有目的地的旅行了。</p>
+            <p>现在，你即将抵达一座不在任何航海地图上的岛屿。</p>
+            <p>这里没有必须抵达的终点，也没有正确的航线。你可以沿着小路走进森林，也可以在海边坐上很久。</p>
+            <p>你不必寻找什么答案，也不必带走什么。</p>
+            <p>如果愿意，就在这里走一走吧。</p>
+            <p>当你准备好离开时，记得为这座岛屿取一个名字。</p>
+            <p class="signature">——一位未曾谋面的朋友</p>
+            <button id="look-ahead">望向远方</button>
+          </div>
+        </article>
+        <div id="voyage-title" hidden><h2>一个人的岛屿</h2><p lang="en">The Island Within</p><small>世界很大，而你也有一座属于自己的岛屿。</small></div>
+      </section>
+      <div id="pins" role="group" aria-label="六个地点"></div>
+      <div id="landmark-preview" role="tooltip" aria-hidden="true">
+        <div class="preview-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path/></svg>
+          <strong></strong>
+        </div>
+        <p></p>
+      </div>
+      <header class="world-header">
+        <button id="traveler-badge" aria-label="编辑我的旅人"><img id="traveler-avatar" alt=""><span><b id="traveler-greeting"></b><small>我的旅人 <i aria-hidden="true">✎</i></small></span></button>
+        <h1 class="atlas-title" id="map-title" tabindex="-1">岛屿地图<small lang="en">THE ISLAND WITHIN</small></h1>
+        <div class="menu">
+          <button type="button" id="weather-switch" aria-expanded="false" aria-controls="weather-options">晴天</button>
+          <div id="weather-options" role="group" aria-label="选择岛上的天气" hidden></div>
+          <button id="settings-toggle" aria-label="游戏设置" aria-expanded="false" aria-controls="map-settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 3-.6 2.3-2 .9-2.1-.8-2 3.3L5 10.4v2.9l-1.7 1.6 2 3.4 2.1-.6 2 1 .6 2.3h4l.6-2.3 2-1 2.1.6 2-3.4-1.7-1.6v-2.9l1.7-1.7-2-3.3-2.1.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+          <section id="map-settings" aria-label="游戏设置" hidden>
+            <h2>游戏设置</h2>
+            <button id="music-switch" aria-label="背景音乐" data-sound-toggle="" aria-pressed="false">背景音乐</button>
+            <button id="motion-switch" aria-label="环境动效" aria-pressed="true">环境动效</button>
+            <a class="return-home" href="#">返回封面 <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </header>
+      <footer class="world-tools">
+        <div class="map-help"><button id="help-toggle" aria-label="地图操作说明" aria-expanded="false" aria-controls="instructions">?</button>
+          <p id="instructions" hidden>拖动环视 · 双指或按钮缩放 · 悬停或轻触地标查看介绍</p>
+        </div>
+        <div class="controls"><button id="zoom-out" aria-label="缩小">−</button><button id="home-view">回正</button><button id="zoom-in" aria-label="放大">＋</button></div>
+      </footer>
+    </section>
+    <section id="place" hidden aria-labelledby="area-title">
+      <article><img id="area-image" alt=""><div class="place-copy">
+        <p class="place-label">地点预览</p>
+        <h1 id="area-title" tabindex="-1"></h1><p id="area-description"></p>
+        <a class="start-link" href="#map">回到岛屿</a>
+      </div></article>
+    </section>
+  </main>
+  <dialog id="traveler-dialog" aria-labelledby="traveler-title">
+    <form id="traveler-form">
+      <h1 id="traveler-title" tabindex="-1">旅人的身份</h1>
+      <p id="traveler-intro">在这座岛上，你想以怎样的模样开启旅程？</p>
+      <div class="traveler-pair" role="group" aria-label="选择角色形象">
+        <button type="button" data-base="a" aria-pressed="false"><img src="assets/travelers/a-full.webp" alt="姜黄色外套、卷边长裤的旅人"><span>旅人 A</span></button>
+        <button type="button" data-base="b" aria-pressed="false"><img src="assets/travelers/b-full.webp" alt="砖红背带裙、背着旅行毯的旅人"><span>旅人 B</span></button>
+      </div>
+      <label for="traveler-name">我们该如何称呼你？</label>
+      <div class="name-line"><input id="traveler-name" autocomplete="off" placeholder="为你的旅人取一个名字" aria-describedby="name-error"><button id="traveler-random" type="button" title="随机取名">换个名字</button></div>
+      <small id="name-error" aria-live="polite"></small>
+      <div class="profile-actions"><button type="button" id="traveler-sound" data-sound-toggle="声音">开启声音</button><button type="button" id="traveler-cancel">取消</button><button id="traveler-submit" type="submit">开启我的旅程</button></div>
+    </form>
+    <div id="traveler-welcome" role="status" hidden><img id="welcome-avatar" alt=""><h2 id="welcome-name"></h2><p>从今天起，这座岛屿将留下属于你的足迹。</p></div>
+  </dialog>
+  <audio data-score="traveler" src="assets/traveler-music.wav" preload="none" loop></audio>
+  <audio data-score="island" id="score" src="assets/island-music.wav" preload="none" loop></audio>
+</body>
+</html>
